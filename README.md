@@ -13,7 +13,7 @@ Submission for **Halyk AI Challenge 2026** (team `MENSUS`). It reads borrower PD
 
 1. **Map documents** (`scripts/map_documents.py`) — scans PDFs with PyMuPDF, extracts `ACC-XXXX` identifiers, and links each file to a borrower scenario.
 2. **Parse metadata** — labels each document (`CONTRACT`, `AMENDMENT`, `KYC`, `AUDIT`), reads effective dates, and skips outdated versions.
-3. **Extract covenants** — prompts an LLM with Pydantic structured output (`status`, limit, `MAX` / `MIN` / `RATIO`, transaction categories).
+3. **Extract covenants** — prompts an LLM with Pydantic structured output (`limit_value`, `limit_type`: `MAX` / `MIN` / `RATIO`, `transaction_category`, and `transaction_category_denominator`).
 4. **Classify transactions** — keyword filter first, then batched LLM classification.
 5. **Compute metrics and verdicts** — sums matched rows with currency conversion, computes ratios, compares actual vs. limit, and records `evidence_txn_id` for breaches.
 
